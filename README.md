@@ -109,3 +109,7 @@ to be measured as a drum stem (`tools/stem_reference.py` writes the records' num
     src/params.hpp        the parameter table; src/presets.hpp the presets
     src/bonkr.cpp         the CLAP plug-in; src/ui/ the editor
     references/           the reference recordings' manifest, features and BONKR's scores
+
+## See also
+
+The sibling CLAP instruments: [FUZZBOI](https://github.com/andrewfader/fuzzboi) (psychedelic sound machine), [HONKR](https://github.com/andrewfader/honkr) (wind instruments from their physics) and [SCHRODR](https://github.com/andrewfader/schrodr) (keyboard instruments from their physics).
