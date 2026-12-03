@@ -13,11 +13,11 @@ spread real instruments show (see [references/README.md](references/README.md)).
 
 ## What is in it
 
-**121 sounds**, each built at the stroke from its physical description:
+**124 sounds**, each built at the stroke from its physical description:
 
 | Family | Sounds |
 |---|---|
-| Drum kit | four kicks (studio 22", open vintage, jazz 18", deep 26"); snares (maple, brass piccolo, fat 70s, rimshot, cross-stick, brush tap, brush sweep); toms 10", 12", 14", 16"; hi-hat closed, pedal, half-open, open; crash 16" and 18", ride and its bell, china, splash, a mallet roll |
+| Drum kit | five kicks (studio 22", open vintage, jazz 18", deep 26", a pillowed 22"); snares (maple, brass piccolo, fat 70s, damped, rimshot, cross-stick, brush tap, brush sweep); toms 10", 12", 14", 16"; hi-hat closed, closed thin, pedal, half-open, open; crash 16" and 18", ride and its bell, china, splash, a mallet roll |
 | Orchestra | timpani, concert bass drum, tam-tam, opera gong, triangle (open and muted), tubular bell, clash cymbals, tambourine (shaken and struck), castanets and a roll, sleigh bells, wood and temple blocks, claves, slapstick, ratchet (grogger), anvil |
 | Hand drums and Latin | bongos, congas (open, slap, muted), tumba, djembe (bass, tone, slap), tabla, frame drum, cowbell, agogo, guiro, maracas, cabasa, shaker, rain stick, vibraslap |
 | Taiko | o-daiko, nagado-daiko, shime-daiko, the kara (rim) |
@@ -29,12 +29,12 @@ spread real instruments show (see [references/README.md](references/README.md)).
 | Machines and the environment | an electromechanical telephone bell, a washing machine, a jet flyby (Doppler), a vuvuzela, an air-raid siren |
 | Fireworks and artillery | firework launch, burst, crackle and whistle; the 1812 cannon, a howitzer, a mortar, a rifle, a machine gun, a grenade, a big explosion, thunder, a sonic boom, a whip crack |
 
-**Twenty-three kits** on the General MIDI drum map (kick on C1, snare on D1, hats on F#1, G#1, A#1,
+**Twenty-five kits** on the General MIDI drum map (kick on C1, snare on D1, hats on F#1, G#1, A#1,
 cymbals and Latin percussion above), so any GM drum part plays any of them: studio rock, jazz
 brushes, funk, a big room, gated 80s, orchestral, Latin, taiko, world hand drums, the TR-808,
 TR-909 and CR-78, the LinnDrum, Oberheim DMX, E-mu SP-1200, Akai MPC60 and Alesis HR-16 (acoustic
 models through each machine's converter), a junkyard, foley and machines, artillery and
-fireworks, a psych rock kit balanced to drum stems of rock records (spot microphones in front of a studio room), and two kits fitted to the drum stems of lo-fi records: a basement four-track kit (a pair a foot from the drums in a small, damped room, onto a worn cassette four-track: dark, boomy, all but mono) and a home-studio psych kit (roomy, warm, a little wide, onto a worn reel). Or play **one sound across the keyboard**, C4 at its own pitch.
+fireworks, a psych rock kit balanced to drum stems of rock records (spot microphones in front of a studio room), and two kits fitted to the drum stems of lo-fi records: a basement four-track kit (a pair a foot from the drums in a small, damped room, onto a worn cassette four-track: dark, boomy, all but mono) and a home-studio psych kit (roomy, warm, a little wide, onto a worn reel); and two damped kits whose kick, snare and closed hat are fitted to single hits cut from records' drum stems (a pillowed kick, a gelled snare, a thin pair), close-miked dry or onto a four-track cassette. Or play **one sound across the keyboard**, C4 at its own pitch.
 
 **The player**: the striker (the one native to each sound, or a stick, felt mallet, hand, brush, rods or hard
 mallet) meeting the surface by Hertzian contact, its hardness, where it lands, how velocity
@@ -47,7 +47,7 @@ which takes the top off by Wallace's spacing loss. **The studio**: the listen-mi
 the early 1980s. **The room and its air**, as in HONKR (room size, absorption, microphone distance, pattern and setup, close mics on the drums against the pair in the room, humidity, temperature); the same air is what the blasts, the thunder and the passing jet cross outdoors, so a distant cannon is duller on a dry day. Chokes from the host (CLAP note choke) or
 an electronic kit's cymbal grab (polyphonic pressure).
 
-**50 presets**, among them "In the Air Tonight toms", "Gated snare, 1985", "Stairwell drums
+**52 presets**, among them "In the Air Tonight toms", "Gated snare, 1985", "Stairwell drums
 (Levee)", "808 boom, long and driven", "909 house, swung", "SP-1200 boom bap", "MPC60 swing",
 "1812 Overture cannons", "Jet flyby", "Thunder", "Telephone bell", "Vuvuzela", "Air-raid siren",
 "Metal pipe, dropped", "Ratchet (grogger)", "Fireworks finale", "Four-track basement kit"
@@ -84,7 +84,7 @@ or the network.
 | `air_tests` | the room and its air against the physics |
 | `engine_tests` | strokes and held sounds, velocity, every sound calibrated to one peak, every preset against the quality bar, the limiter, the tail, the converters, the compressor and the gate |
 | `reference_tests` | every referenced sound within its gate against recordings of the real instrument, and no worse than its baseline |
-| `stem_gate_tests` | the kits fitted to records: a rock groove through each lands inside the quartiles of those records' separated drum stems (roll-off, share below 250 Hz, centroid, crest, L/R correlation) |
+| `stem_gate_tests` | the kits fitted to records: a rock groove through each lands inside the quartiles of those records' separated drum stems (roll-off, share below 250 Hz, centroid, crest, L/R correlation); the damped kit's kick, snare and closed hat each within 5 dB RMS of single hits cut from records' drum stems |
 | `plugin_smoke`, `note_tests`, `state_tests` | the built `.clap` through the public CLAP ABI: discovery, ports, parameters, events at sample offsets, MIDI, chokes, presets, every sound, state |
 | `advertised_tests` | one proof per parameter from audio; fails if a parameter has no proof |
 | `ui_tests`, `frontend_tests` | the editor against a fake host and a recording canvas; the plug-in side of the editor |

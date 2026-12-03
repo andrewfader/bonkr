@@ -81,6 +81,12 @@ inline const std::vector<Preset>& all() {
       // spot microphones and a pair in a studio-sized room, squashed hard, onto a 19 cm/s reel
       // worn and bounced until its top is gone: roomy, warm, a little wide and dull
       {"Home-studio psych kit", {{kLayout, kLayoutKit}, {kKit, dsp::kits::kHomePsych}, {kRoomSize, 3}, {kRoomAbsorption, 0.3}, {kMicDistance, 2.0}, {kCloseMics, 0.5}, {kCrush, 0.5}, {kTapeSpeed, 2}, {kHeadSpacing, 4.0}, {kMasterDb, 2.4}}},
+      // the damped kit close-miked in a small dead room, the way rock records of the early 80s
+      // carry it: a pillowed kick, a deep gelled snare, thin closed hats, cymbals back
+      {"Damped rock kit, close", {{kLayout, kLayoutKit}, {kKit, dsp::kits::kDampedRock}, {kRoomSize, 2}, {kRoomAbsorption, 0.6}, {kMicDistance, 0.5}, {kCloseMics, 0.9}, {kCrush, 0.3}, {kMasterDb, -0.5}}},
+      // the same kit onto a four-track cassette with a little head gap: the soul-rock of the
+      // 2010s retro records, round, squashed and nearly mono
+      {"Damped soul kit, taped", {{kLayout, kLayoutKit}, {kKit, dsp::kits::kDampedSoul}, {kRoomSize, 2}, {kRoomAbsorption, 0.5}, {kMicDistance, 0.4}, {kCloseMics, 0.85}, {kCrush, 0.45}, {kStereoWidth, 0.3}, {kTapeSpeed, 1}, {kHeadSpacing, 1.0}, {kMasterDb, 3.2}}},
   };
   return table;
 }

@@ -147,6 +147,23 @@ middle than a rack tom, which brings up the modes an octave or two over its fund
   the tape (spacing 0) is flat: the machine's equalisation does what it was set up to do. Tape
   saturation, hiss, wow and flutter and the head bump are not modelled.
 
+## The damped kit: the drums as records carry them
+
+A kit fitted to recordings of free instruments (references/) is not the kit on most rock records,
+where the kick has a pillow against both heads, the snare has gel on its batter and the hats are
+miked close from above. Cut from the drum stems of two records, a kick hit carries 30 to 45 dB less
+from 250 Hz to 1.6 kHz than at its 50 to 70 Hz fundamental, and a snare hit's box between 400 Hz
+and 1 kHz sits 20 dB under its fundamental, with the wires back up at 2.5 to 6 kHz.
+
+Three sounds, appended so no saved index moves, are built for that: "Kick, damped 22in" (the head
+at 48.5 Hz, its upper modes dying as (f01 / f)^1.02, the shell's air mostly ported away, a felt
+click), "Snare, damped" (a two-ply batter at 194 Hz, the shell box held down, the wires forward)
+and "Hi-hat, closed thin" (a thinner pair, its lowest plate modes and the stand left out). Their
+constants (`DampedKickSpec`, `DampedSnareSpec`, `ThinHatSpec` in voice.hpp) were fitted to the
+hits' one-third-octave profiles through the "Damped rock kit, close" preset; `stem_gate_tests`
+holds each within 5 dB RMS of the records (tests/piece_reference.hpp, from
+tools/piece_reference.py; numbers only).
+
 ## Not modelled
 
 The membrane's own nonlinear mode coupling beyond the tension glide; air loading of drums other

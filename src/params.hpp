@@ -81,7 +81,7 @@ constexpr const char* kMicSetupNames[] = {"Stereo pair", "Mono"};
 constexpr int kTapeSpeedCount = 3;
 constexpr const char* kTapeSpeedNames[kTapeSpeedCount] = {"Cassette, 4.76 cm/s", "Four-track cassette, 9.5 cm/s", "Reel, 19 cm/s"};
 constexpr std::array<double, kTapeSpeedCount> kTapeSpeeds{0.0476, 0.0953, 0.19};
-constexpr int kPresetCount = 50;  // The names live in presets.hpp; the table only needs the size.
+constexpr int kPresetCount = 52;  // The names live in presets.hpp; the table only needs the size.
 
 constexpr std::array<ParamSpec, kParamCount> kSpecs{{
     // the kit

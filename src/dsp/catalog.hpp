@@ -134,7 +134,11 @@ namespace bonkr::dsp {
   X(Explosion, "Big explosion")                                                                  \
   X(Thunder, "Thunder")                                                                          \
   X(SonicBoom, "Sonic boom")                                                                     \
-  X(WhipCrack, "Whip crack")
+  X(WhipCrack, "Whip crack")                                                                     \
+  /* the kit as records hear it: damped and close-miked (appended, so saved sound indices stay) */ \
+  X(KickDamped, "Kick, damped 22in")                                                             \
+  X(SnareDamped, "Snare, damped")                                                                \
+  X(HatThin, "Hi-hat, closed thin")
 
 enum Sound : int {
 #define BONKR_ENUM(id, name) k##id,
@@ -154,6 +158,8 @@ static_assert(sizeof(kSoundNames) / sizeof(kSoundNames[0]) == kSoundCount);
 enum class Family : int { Membrane, Cymbal, Bar, Bell, Wood, Particles, Hands, Circuit, Junk, Machine, Blast };
 
 inline Family family(int s) {
+  if (s == kKickDamped || s == kSnareDamped) return Family::Membrane;
+  if (s == kHatThin) return Family::Cymbal;
   if (s <= kTomFloorLow) return Family::Membrane;
   if (s <= kCymbalSwell) return Family::Cymbal;
   if (s == kTimpani || s == kBassDrum) return Family::Membrane;

@@ -22,21 +22,22 @@ using Map = std::array<Slot, 128>;
 // The converter each kit was heard through (see machine.hpp; 0 is none).
 enum Converter : int { kConvKit, kConvClean, kConvLinn, kConvDmx, kConvSp1200, kConvMpc60, kConvHr16, kConverterCount };
 
-constexpr int kKitCount = 23;
+constexpr int kKitCount = 25;
 constexpr const char* kKitNames[kKitCount] = {
     "Studio rock", "Jazz brushes", "Funk, dry", "Big room", "Gated 80s", "Orchestral", "Latin", "Taiko",
     "World hand drums", "TR-808", "TR-909", "CR-78", "LinnDrum", "Oberheim DMX", "E-mu SP-1200", "Akai MPC60",
     "Alesis HR-16", "Junkyard", "Foley and machines", "Artillery and fireworks", "Psych rock", "Four-track basement",
-    "Home-studio psych"};
+    "Home-studio psych", "Damped rock", "Damped soul, taped"};
 enum Kit : int {
   kStudioRock, kJazz, kFunk, kBigRoom, kGated80s, kOrchestral, kLatin, kTaiko, kWorld, kKit808, kKit909, kKitCr78,
-  kLinn, kDmx, kSp1200, kMpc60, kHr16, kJunkyard, kFoley, kArtillery, kPsychRock, kFourTrack, kHomePsych
+  kLinn, kDmx, kSp1200, kMpc60, kHr16, kJunkyard, kFoley, kArtillery, kPsychRock, kFourTrack, kHomePsych,
+  kDampedRock, kDampedSoul
 };
 // Each kit's own converter.
 constexpr std::array<int, kKitCount> kKitConverter{
     kConvClean, kConvClean, kConvClean, kConvClean, kConvClean, kConvClean, kConvClean, kConvClean, kConvClean,
     kConvClean, kConvClean, kConvClean, kConvLinn, kConvDmx, kConvSp1200, kConvMpc60, kConvHr16, kConvClean, kConvClean, kConvClean,
-    kConvClean};
+    kConvClean, kConvClean, kConvClean};
 
 inline void put(Map& m, int key, int sound, float tune = 0.0f, float level = 0.0f, float pan = 0.0f, int choke = 0) {
   m[static_cast<size_t>(key)] = Slot{sound, tune, level, pan, choke};
@@ -260,6 +261,16 @@ inline Map make(int kit) {
       drum_set(m, s);
       for (int key : {37, 38, 40}) m[static_cast<size_t>(key)].level -= 1.5f;
       for (int key : {42, 44, 46, 49, 51, 52, 53, 55, 57, 59}) m[static_cast<size_t>(key)].level -= 4.0f;
+      break;
+    case kDampedRock:
+    case kDampedSoul:
+      // The kit records hear: a pillow in the kick, gel on a deep snare, a thin closed pair, all
+      // close-miked (fitted to drum hits cut from records' drum stems, tests/piece_reference.hpp).
+      s.kick = kKickDamped; s.kick2 = kKickStudio; s.snare = kSnareDamped; s.snare2 = kSnareFat; s.hat_closed = kHatThin;
+      s.crash = kCrash18; s.tom_tune = kit == kDampedSoul ? -2.0f : -1.0f;
+      drum_set(m, s);
+      for (int key : {41, 43, 45, 47, 48, 50}) m[static_cast<size_t>(key)].level -= 2.0f;
+      for (int key : {46, 49, 51, 52, 53, 55, 57, 59}) m[static_cast<size_t>(key)].level -= kit == kDampedSoul ? 5.0f : 3.0f;
       break;
     default: break;
   }

@@ -34,7 +34,7 @@ host's sample rate. `engine_tests` holds it (`every_sound_is_calibrated_to_the_s
 
 ## Every referenced sound, against recordings of the real thing
 
-72 of the 121 sounds have recordings of the real instrument or machine (211 of them). Each must
+72 of the 124 sounds have recordings of the real instrument or machine (211 of them). Each must
 sit no further from its recordings than twice the recordings' own spread (or 4; 5 with one
 recording), on a score of profile, brightness, ring time and noisiness, and may not fall behind
 its baseline. See [references/README.md](../references/README.md).

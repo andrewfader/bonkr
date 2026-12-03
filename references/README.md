@@ -2,7 +2,7 @@
 
 BONKR is compared with recordings of the real instruments, so "it sounds like a snare drum" is a
 measurement and not an opinion. Every sound with a recording of the real thing (72 of BONKR's
-121, from 211 recordings) must pass the gate below, and `reference_tests` (in `ctest`) holds it.
+124, from 211 recordings) must pass the gate below, and `reference_tests` (in `ctest`) holds it.
 
 **The recordings** are chosen from a survey of freely available ones (`candidates.tsv`, sources
 and licences in `SOURCES.md`) by `tools/references/choose.py`, which keeps up to four per sound

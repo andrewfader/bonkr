@@ -20,6 +20,42 @@
 
 namespace bonkr::dsp {
 
+// The damped kit as close microphones hear it on records: constants fitted to drum hits cut from
+// the drum stems of records (tests/piece_reference.hpp), not to a free instrument in a room.
+struct DampedKickSpec {      // a 22 in kick with a pillow against both heads and a felt beater
+  double tension = 620.8;    // N/m: the head's fundamental at 48.5 Hz
+  double t60 = 0.8;          // s, the fundamental
+  double loss = 1.02;        // the pillow takes the head's upper modes: decay falls as (f01 / f)^loss
+  double air = 0.2871;       // the shell's air modes as heard through the ported resonant head
+  double click_hz = 7000.0;  // the beater on the head
+  double click = 3.721;
+  double thump = 3.193;      // the low push of the beater
+  double lp_hz = 16000.0;    // the inside microphone's reach
+};
+struct DampedSnareSpec {     // a two-ply batter with gel on it, the box between head and wires damped
+  double tension = 4005.0;   // N/m: the head's fundamental at 194 Hz
+  double t60 = 0.3816;
+  double loss = 0.5841;
+  double body = 11.43;       // the 400 Hz-1 kHz box between fundamental and wires
+  double stick_hz = 3278.0;
+  double stick = 1.356;
+  double wires = 2.83;       // the wires' level against the head
+  double wire_ms = 81.88;
+  double lp_hz = 16000.0;
+};
+struct ThinHatSpec {         // a thin closed pair, close-miked from above: wash without body
+  double low_hz = 403.0;     // the plates' lowest modes kept
+  double tilt = 0.9854;
+  double loss = 0.6319;
+  double cascade = 1.828;
+  double clatter = 8.0;
+  double hp_hz = 439.5;
+  double lp_hz = 7352.0;     // the overhead's top, as the records carry it
+};
+inline constexpr DampedKickSpec kDampedKick{};
+inline constexpr DampedSnareSpec kDampedSnare{};
+inline constexpr ThinHatSpec kThinHat{};
+
 // Who strikes, as the Striker parameter names them. AsPlayed leaves each sound its own.
 enum StrikerKind : int { kAsPlayed, kStick, kFeltMallet, kHand, kBrush, kRods, kHardMallet, kStrikerCount };
 
@@ -537,6 +573,58 @@ class Voice {
         noise(0, Shape::Band, sound_ == kKickJazz ? 2200.0 : 5207.05, 0.5, 0.2, 23.922, 0.0, Drive::Force, 4.53);
         noise(1, Shape::Band, 150.0, 0.7, 0.2, 62.8625, 0.0, Drive::Force, 13.0);
         tone(25.0, 4641.0);
+        break;
+      }
+      case kKickDamped: {
+        const auto& k = kDampedKick;
+        Membrane m;
+        m.sigma = modal::kHeadTwoPly7mil; m.diameter = 0.559; m.tension = k.tension; m.t60 = k.t60; m.reso = 1.1; m.beta = 0.08;
+        m.position = 0.5; m.loss = k.loss; m.max_ratio = 5.02873; m.coupling = 0.59255;
+        membrane(0, m, p);
+        {
+          // The air inside the shell, as for the open kicks, but the pillow and the port take most of it.
+          const double c = sound_speed(), f0 = 1.841 * c / (kPi * m.diameter), ax = c / (2.0 * 0.41) / f0;
+          const double r[] = {1.0, ax, 3.054 / 1.841, std::sqrt(1.0 + ax * ax), 3.832 / 1.841};
+          const double t[] = {0.06, 0.045, 0.035, 0.03, 0.025};
+          const double g[] = {1.0, 0.6, 0.4, 0.3, 0.2};
+          table(1, f0, r, t, g, 5, p);
+          couple_ = true; couple_gain_ = 1.0f; bank_out_[1] = static_cast<float>(k.air);
+        }
+        noise(0, Shape::Band, k.click_hz, 0.5, 0.2, 18.0, 0.0, Drive::Force, k.click);
+        noise(1, Shape::Band, 120.0, 0.7, 0.2, 50.0, 0.0, Drive::Force, k.thump);
+        tone(28.0, k.lp_hz);
+        break;
+      }
+      case kSnareDamped: {
+        const auto& d = kDampedSnare;
+        Membrane m;
+        m.diameter = 0.356; m.tension = d.tension; m.t60 = d.t60; m.reso = 1.65825; m.beta = 0.10; m.loss = d.loss;
+        m.coupling = 0.35; m.position = 0.35; m.max_ratio = 16.0; m.sigma = modal::kHeadTwoPly7mil;
+        {
+          // The air inside a 6.5 in deep shell.
+          const double c = sound_speed(), f0 = 1.841 * c / (kPi * m.diameter), ax = c / (2.0 * 0.165);
+          const double hz[] = {f0, f0 * 3.054 / 1.841, ax, std::sqrt(f0 * f0 + ax * ax), f0 * 3.832 / 1.841};
+          std::array<modal::ModeSpec, 5> cav{};
+          for (size_t i = 0; i < cav.size(); ++i) cav[i] = {hz[i] * p.tune, 0.06 * p.decay * (1.0 - 0.85 * p.damping), 0.9401 * (1.0 - 0.15 * static_cast<double>(i)), 1.0};
+          membrane(0, m, p, cav.data(), static_cast<int>(cav.size()));
+        }
+        wires_on_ = true;
+        wires_.configure(p.snare_tension, p.snares, d.wire_ms * p.decay);
+        wire_scale_ = d.wires;
+        noise(0, Shape::Band, d.stick_hz, 0.6, 0.1, 12.0, 0.0, Drive::Force, d.stick);
+        noise(2, Shape::Band, 650.0, 0.4, 0.3, 60.0, 0.0, Drive::Force, d.body);
+        tone(40.0, d.lp_hz);
+        break;
+      }
+      case kHatThin: {
+        const auto& h = kThinHat;
+        Plate pl; pl.radius = 0.178; pl.thickness = 0.0009; pl.curvature_hz = 129.625; pl.low_hz = h.low_hz; pl.high_hz = 17305.0;
+        pl.t60 = 0.22; pl.loss = h.loss; pl.tilt = h.tilt;
+        pl.blur = 0.008; pl.blur_from_hz = 300.0;
+        plate(0, pl, p, body_seed);
+        noise(0, Shape::High, 7000.0, 0.7, 0.1, 8.0, 0.0, Drive::Cascade, h.cascade, false);
+        noise(1, Shape::Band, 9000.0, 0.6, 0.3, 120.0, h.clatter, Drive::Trigger);
+        tone(h.hp_hz, h.lp_hz);
         break;
       }
       // --- snares -------------------------------------------------------------------------------
@@ -1233,14 +1321,14 @@ class Voice {
   void strike(const Play& p, bool first) {
     const double v = p.velocity;
     switch (sound_) {
-      case kKickStudio: case kKickVintage: case kKickJazz: case kKickDeep: {
+      case kKickStudio: case kKickVintage: case kKickJazz: case kKickDeep: case kKickDamped: {
         modal::Striker s = striker_of(play_.striker == kAsPlayed ? kHardMallet : play_.striker);
         if (play_.striker == kAsPlayed) { s.alpha = 2.5; s.contact_ms = 0.8; }
         s.contact_ms *= play_.hardness;
         hit(0, s);
         break;
       }
-      case kSnareMaple: case kSnareBrass: case kSnareFat: case kSnareRimshot:
+      case kSnareMaple: case kSnareBrass: case kSnareFat: case kSnareRimshot: case kSnareDamped:
         hit(0, striker(kStick, 1.0));
         break;
       case kTomHigh: case kTomMid: case kTomFloor: case kTomFloorLow:
@@ -1249,6 +1337,7 @@ class Voice {
       case kSnareCrossStick: hit(0, striker(kStick, 0.3), 0.25); break;
       case kSnareBrush: hit(0, striker(kBrush, 1.0)); break;
       case kSnareBrushSweep: if (first) noise_[0].trigger(0.3 + 0.7 * v); break;
+      case kHatThin: hit(0, striker(kStick, 0.3)); noise_[1].trigger(v); break;
       case kHatClosed: case kHatOpen: case kHatHalf: case kCrash16: case kCrash18: case kRide: case kChina: case kSplash:
         hit(0, striker(kStick, sound_ == kHatClosed || sound_ == kHatOpen ? 0.369325 : sound_ == kCrash18 ? 0.18225 : sound_ == kRide ? 0.0694964 : 0.1));
         if (sound_ == kHatClosed || sound_ == kHatOpen || sound_ == kHatHalf) { noise_[1].trigger(v); if (sound_ == kHatHalf) noise_[2].trigger(v); }
